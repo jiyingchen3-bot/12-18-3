@@ -1,12 +1,12 @@
 // kiln-gacha.js - 1200°C 柴窯升溫開盲盒與窯溫釉色實驗室
 (function () {
   const POTS = [
-    { id: "ash", name: "柴灰青瓷茶碗", color: "#6c8c82", desc: "高溫柴灰自然落釉，呈現溫潤灰綠色澤。" },
-    { id: "rust", name: "鐵鏽斑陶杯", color: "#8c4a32", desc: "含鐵胎土在窯火中析出深褐色斑紋，手感厚實。" },
-    { id: "amber", name: "琥珀流釉小壺", color: "#c27d38", desc: "受熱熔融的琥珀色釉藥沿壺身緩緩流淌。" },
-    { id: "ivory", name: "胚土米白點心盤", color: "#dfd3c3", desc: "保留原始陶土的樸素質感，最適合盛裝客家米食。" },
-    { id: "cobalt", name: "釉藍對杯", color: "#2f5d7c", desc: "沉靜的藍色釉彩，襯托熱茶湯色格外迷人。" },
-    { id: "charcoal", name: "窯變黑曜花器", color: "#36312e", desc: "火痕與煙燻交織的深色器身，插上一枝綠葉就很有氣質。" }
+    { id: "ash", name: "柴灰青瓷茶碗", shape: "bowl", color: "#78998b", desc: "寬口茶碗，灰綠釉面帶著柴灰落下的細緻流痕。", type: "手作茶器" },
+    { id: "rust", name: "鐵鏽斑陶杯", shape: "mug", color: "#a95c3e", desc: "厚實直筒杯身點綴鐵鏽斑，握起來溫潤沉穩。", type: "日用陶杯" },
+    { id: "amber", name: "琥珀流釉小壺", shape: "teapot", color: "#cc8a43", desc: "圓腹小茶壺，琥珀色釉沿著壺身自然流淌。", type: "柴燒茶壺" },
+    { id: "ivory", name: "胚土米白點心盤", shape: "plate", color: "#d9c6a7", desc: "淺盤保留陶土原色，盛放小點心剛剛好。", type: "生活餐具" },
+    { id: "cobalt", name: "釉藍對杯", shape: "pair", color: "#3c7795", desc: "一對深淺不同的茶杯，釉面映出窯火的光澤。", type: "成對茶杯" },
+    { id: "charcoal", name: "窯變黑曜花器", shape: "vase", color: "#47423e", desc: "收口花器帶著煙燻火痕，插一枝綠葉就很有氣質。", type: "窯變花器" }
   ];
 
   const LAB_DATA = {
@@ -40,15 +40,32 @@
   const gachaBody = document.getElementById("gacha-modal-body");
   const labOutput = document.getElementById("lab-output");
 
+  function renderPotArt(pot, locked = false) {
+    const fill = locked ? "#cfc7bc" : `url(#glaze-${pot.id})`;
+    const glaze = locked ? "#d8d0c6" : pot.color;
+    const art = {
+      bowl: `<path class="pot-body" d="M24 36 Q60 43 96 36 L86 69 Q81 81 60 82 Q39 81 34 69Z" fill="${fill}"/><ellipse cx="60" cy="37" rx="36" ry="8" fill="#efe4d1"/><ellipse cx="60" cy="38" rx="30" ry="5" fill="${glaze}"/><path class="glaze-line" d="M33 53 Q60 61 88 52"/>`,
+      mug: `<path class="pot-body" d="M36 28 Q59 32 79 28 L77 73 Q58 81 39 73Z" fill="${fill}"/><path d="M78 39 C101 34 103 62 78 61" fill="none" stroke="${glaze}" stroke-width="8"/><ellipse cx="58" cy="29" rx="21" ry="6" fill="#efe4d1"/><ellipse cx="58" cy="30" rx="16" ry="3.5" fill="${glaze}"/><path class="glaze-line" d="M42 52 Q58 56 75 51"/>`,
+      teapot: `<path d="M32 46 Q15 40 13 54 Q23 59 34 57" fill="${fill}" stroke="${glaze}" stroke-width="3"/><path d="M80 43 C105 31 108 72 82 68" fill="none" stroke="${glaze}" stroke-width="6"/><path class="pot-body" d="M34 42 Q34 29 60 29 Q86 29 86 45 L82 70 Q60 82 38 70Z" fill="${fill}"/><ellipse cx="60" cy="42" rx="26" ry="7" fill="#efe4d1"/><path d="M43 34 Q60 27 77 34 L73 39 Q60 35 47 39Z" fill="${glaze}"/><circle cx="60" cy="29" r="4" fill="${glaze}"/>`,
+      plate: `<ellipse cx="60" cy="60" rx="43" ry="19" fill="${fill}"/><ellipse cx="60" cy="57" rx="35" ry="13" fill="#efe4d1"/><ellipse cx="60" cy="57" rx="27" ry="8" fill="${glaze}" opacity=".52"/><ellipse cx="60" cy="60" rx="42" ry="18" fill="none" stroke="${glaze}" stroke-width="3"/><path class="glaze-line" d="M27 61 Q60 73 93 61"/>`,
+      pair: `<g transform="translate(-8 5) scale(.78)"><path class="pot-body" d="M36 28 Q59 32 79 28 L77 73 Q58 81 39 73Z" fill="${fill}"/><ellipse cx="58" cy="29" rx="21" ry="6" fill="#efe4d1"/><ellipse cx="58" cy="30" rx="16" ry="3.5" fill="${glaze}"/></g><g transform="translate(25 0) scale(.78)"><path class="pot-body" d="M36 28 Q59 32 79 28 L77 73 Q58 81 39 73Z" fill="${fill}"/><ellipse cx="58" cy="29" rx="21" ry="6" fill="#efe4d1"/><ellipse cx="58" cy="30" rx="16" ry="3.5" fill="${glaze}"/></g>`,
+      vase: `<path class="pot-body" d="M47 22 L73 22 L73 36 Q73 41 82 51 Q89 61 82 75 Q60 86 38 75 Q31 61 38 51 Q47 41 47 36Z" fill="${fill}"/><ellipse cx="60" cy="23" rx="13" ry="5" fill="#efe4d1"/><ellipse cx="60" cy="24" rx="9" ry="2.5" fill="${glaze}"/><path class="glaze-line" d="M37 59 Q60 68 83 58"/><path d="M60 23 V9 M60 16 Q49 8 47 13 M60 17 Q71 7 76 11" fill="none" stroke="#77906f" stroke-width="2.5" stroke-linecap="round"/>`
+    }[pot.shape];
+
+    return `<svg class="pot-art${locked ? " is-locked" : ""}" viewBox="0 0 120 96" role="img" aria-label="${locked ? "尚未解鎖的陶器剪影" : pot.name}"><defs><linearGradient id="glaze-${pot.id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".52"/><stop offset=".38" stop-color="${glaze}"/><stop offset="1" stop-color="#30251f" stop-opacity=".34"/></linearGradient></defs><ellipse cx="60" cy="84" rx="34" ry="5" fill="#3a2b20" opacity=".12"/>${art}${locked ? "<text x='60' y='59' text-anchor='middle' class='pot-question'>?</text>" : ""}</svg>`;
+  }
+
   function renderCollection() {
     if (!gridEl || !countEl) return;
     countEl.textContent = String(collected.length);
     gridEl.innerHTML = POTS.map((pot) => {
       const unlocked = collected.includes(pot.id);
       return `
-        <div class="pot-tile ${unlocked ? "" : "locked"}">
-          <div class="pot-dot" style="background:${unlocked ? pot.color : "#bfb4a3"}"></div>
-          <strong>${unlocked ? pot.name : "尚未解鎖"}</strong>
+        <div class="pot-tile ${unlocked ? "unlocked" : "locked"}">
+          <span class="pot-kind">${unlocked ? pot.type : "窯藏・未開"}</span>
+          ${renderPotArt(pot, !unlocked)}
+          <strong>${unlocked ? pot.name : "神秘陶器"}</strong>
+          <small>${unlocked ? pot.desc : "升至 1200°C 開窯揭曉"}</small>
         </div>
       `;
     }).join("");
@@ -116,7 +133,7 @@
       renderCollection();
       if (gachaBody && gachaModal) {
         gachaBody.innerHTML = `
-          <div class="pot-dot" style="width:76px;height:76px;background:${pick.color};margin-bottom:0.75rem;"></div>
+          <div class="gacha-reveal">${renderPotArt(pick)}<span>${pick.type}</span></div>
           <h4>${pick.name}</h4>
           <p>${pick.desc}</p>
         `;
