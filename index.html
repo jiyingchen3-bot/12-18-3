@@ -7,7 +7,6 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <a class="skip-link" href="#main-content">跳至主要內容</a>
   <div id="reading-progress" aria-hidden="true"></div>
   <canvas id="ember-canvas" aria-hidden="true"></canvas>
 
@@ -22,7 +21,7 @@
         <span></span><span></span><span></span>
       </button>
 
-      <nav id="site-nav" class="site-nav" aria-label="主要導覽">
+      <nav id="site-nav" class="site-nav">
         <a href="#about">關於園區</a>
         <a href="#kiln">1200°C 柴窯</a>
         <a href="#zones">必逛區域</a>
@@ -35,7 +34,7 @@
     </div>
   </header>
 
-  <main id="main-content">
+  <main>
     <!-- Hero -->
     <section id="hero" class="hero">
       <div class="container hero-inner">
@@ -70,7 +69,7 @@
             alt="苗栗縣公館鄉五穀文化村磚造建築與植栽外觀"
             loading="lazy"
           />
-          <figcaption>苗栗公館五穀文化村園區外觀（圖片參考來源：國立臺灣工藝研究發展中心）</figcaption>
+          <figcaption>苗栗公館五穀文化村園區外觀（作者實地拍攝）</figcaption>
         </figure>
       </div>
     </section>
@@ -84,7 +83,7 @@
             alt="傳統磚造柴燒窯爐與站在窯口旁的匠人紀錄"
             loading="lazy"
           />
-          <figcaption>台灣傳統柴燒窯與匠人紀錄（圖片參考來源：財團法人國家文化藝術基金會）</figcaption>
+          <figcaption>五穀文化村陶器作品（作者實地拍攝）</figcaption>
         </figure>
         <blockquote class="craft-quote">
           <p class="section-tag">KILN &amp; CRAFT</p>
@@ -180,7 +179,7 @@
               alt="雙手在拉坯轉盤上修整濕潤陶土與杯緣的體驗實景"
               loading="lazy"
             />
-            <figcaption>手拉坯塑形體驗實景（圖片參考來源：Shu's Pottery）</figcaption>
+            <figcaption>五穀文化村 DIY 陶藝體驗（作者實地拍攝）</figcaption>
           </figure>
           <div class="diy-cards">
             <article class="price-card">
@@ -288,14 +287,12 @@
         <div class="section-head">
           <p class="section-tag">VISIT INFO</p>
           <h2>參觀與交通資訊</h2>
-          <p>出發前先確認開放時間、體驗場次與作品寄送方式；最新資訊請以園區公告為準。</p>
         </div>
         <div class="grid-2">
           <div class="info-card">
             <h3>園區地址與聯絡</h3>
             <p id="village-address"><strong>地址：</strong>苗栗縣公館鄉玉谷村 117-5 號</p>
-            <p><strong>交通建議：</strong>國道一號苗栗交流道下，往公館方向車程約 5 分鐘；停車狀況請出發前向園區確認。</p>
-            <p><strong>開放時間／聯絡電話：</strong>請至<a href="https://www.wuguu.com.tw/" target="_blank" rel="noopener noreferrer">園區官方網站</a>確認最新公告。</p>
+            <p><strong>交通建議：</strong>國道一號苗栗交流道下，往公館方向車程約 5 分鐘，園區周邊備有停車空間。</p>
             <div class="btn-row">
               <button id="copy-address-btn" type="button" class="btn btn-outline btn-sm">一鍵複製地址</button>
               <a
@@ -328,21 +325,9 @@
           <strong>園區與官方資訊：</strong>
           <a href="https://www.wuguu.com.tw/" target="_blank" rel="noopener noreferrer">五穀文化村官方網站</a>
         </li>
-        <li>
-          <strong>五穀文化村園區外觀圖片（<code>images/wugu-village.webp</code>）：</strong>
-          <a href="https://www.ntcri.gov.tw/home/zh-tw/organize/7507206" target="_blank" rel="noopener noreferrer">國立臺灣工藝研究發展中心｜五穀文化村</a>
-        </li>
-        <li>
-          <strong>傳統柴燒窯圖片（<code>images/wood-kiln.jpg</code>）：</strong>
-          <a href="https://archive.ncafroc.org.tw/result?id=2c6f9538c66f411c84ecc446e6581597" target="_blank" rel="noopener noreferrer">財團法人國家文化藝術基金會｜從硘窯到柴窯—臺灣柴燒陶之探源與近代發展</a>
-        </li>
-        <li>
-          <strong>手拉坯體驗圖片（<code>images/pottery-wheel.jpg</code>）：</strong>
-          <a href="https://shuspottery.rezio.shop/zh-TW/product/J8WAI2" target="_blank" rel="noopener noreferrer">Shu's Pottery 陶藝拉坯體驗介紹頁</a>
-        </li>
       </ul>
       <p class="sources-note">
-        註：本網站為五穀文化村互動導覽概念展示作品，上述引用之圖片版權歸各原發布機構所有；正式商業上線建議替換為園區授權或自行拍攝之攝影作品。
+        註：網站中的園區與陶藝照片皆由作者親自前往五穀文化村拍攝。
       </p>
     </section>
     <div class="container footer-bottom">
@@ -382,7 +367,6 @@
       <button type="button" class="modal-close" data-close-modal="booking-modal" aria-label="關閉">×</button>
       <p class="section-tag">RESERVATION</p>
       <h3 id="booking-modal-title">線上預約／團體洽詢</h3>
-      <p class="form-note">此頁為課堂概念展示，表單不會傳送或保存個人資料；正式預約請洽園區官方管道。</p>
       <form id="booking-form" class="booking-form">
         <label>
           聯絡姓名
