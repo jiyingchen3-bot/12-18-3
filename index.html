@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>苗栗公館五穀文化村｜把泥土揉慢，燒出你的苗栗記憶</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要內容</a>
+  <div id="reading-progress" aria-hidden="true"></div>
+  <canvas id="ember-canvas" aria-hidden="true"></canvas>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#hero" class="brand">
+        <span class="brand-badge">五穀</span>
+        <span class="brand-text">苗栗公館五穀文化村</span>
+      </a>
+
+      <button id="menu-toggle" class="menu-toggle" aria-label="開啟導覽選單" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav id="site-nav" class="site-nav" aria-label="主要導覽">
+        <a href="#about">關於園區</a>
+        <a href="#kiln">1200°C 柴窯</a>
+        <a href="#zones">必逛區域</a>
+        <a href="#diy">DIY 體驗</a>
+        <a href="#guide">玩陶導覽</a>
+        <a href="#checklist">賞陶集章</a>
+        <a href="#visit">參觀資訊</a>
+        <button type="button" class="btn btn-primary btn-sm open-booking-btn">線上預約</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero -->
+    <section id="hero" class="hero">
+      <div class="container hero-inner">
+        <p class="eyebrow">苗栗公館・傳統窯業 × 生活美學</p>
+        <h1>把泥土揉慢，<br />燒出你的苗栗記憶</h1>
+        <p class="hero-desc">
+          第一次接觸陶藝也沒關係。從一團溫潤的土、一場 1200°C 的窯火變化，到親手帶回家的生活器物，跟著我們把時間慢下來。
+        </p>
+        <div class="hero-actions">
+          <a href="#kiln" class="btn btn-primary">啟動 1200°C 柴窯體驗</a>
+          <a href="#diy" class="btn btn-outline">查看 DIY 方案與費用</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="section">
+      <div class="container grid-2 align-center">
+        <div>
+          <p class="section-tag">ABOUT WUGU</p>
+          <h2>關於五穀文化村</h2>
+          <p>
+            五穀文化村位於苗栗縣公館鄉，由傳統陶瓷窯業轉型而成，結合了在地陶藝文化、客家米食風味與農特產展售。這裡不只是觀賞老窯的地方，更是一座能讓初次接觸陶藝的遊客，親手體驗泥土溫度與手作樂趣的園區。
+          </p>
+          <p>
+            不論你是想找個週末放鬆玩土、帶家人認識傳統窯燒文化，還是挑選一件帶著土地氣息的伴手禮，都能在這裡找到屬於自己的節奏。
+          </p>
+        </div>
+        <figure class="photo-card">
+          <img
+            src="images/wugu-village.webp"
+            alt="苗栗縣公館鄉五穀文化村磚造建築與植栽外觀"
+            loading="lazy"
+          />
+          <figcaption>苗栗公館五穀文化村園區外觀（圖片參考來源：國立臺灣工藝研究發展中心）</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Craftsman Quote -->
+    <section class="section section-alt">
+      <div class="container grid-2 align-center">
+        <figure class="photo-card">
+          <img
+            src="images/wood-kiln.jpg"
+            alt="傳統磚造柴燒窯爐與站在窯口旁的匠人紀錄"
+            loading="lazy"
+          />
+          <figcaption>台灣傳統柴燒窯與匠人紀錄（圖片參考來源：財團法人國家文化藝術基金會）</figcaption>
+        </figure>
+        <blockquote class="craft-quote">
+          <p class="section-tag">KILN &amp; CRAFT</p>
+          <p class="quote-text">
+            「手捏的杯子不需要完美對稱。進了窯，火焰會在土坯上留下獨一無二的印記，那是機器做不出來的溫度。」
+          </p>
+          <footer>— 五穀文化村・窯場日常紀錄</footer>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- Kiln Gacha & Temperature Lab (kiln-gacha.js) -->
+    <section id="kiln" class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-tag">INTERACTIVE KILN</p>
+          <h2>1200°C 數位柴窯升溫與開盲盒</h2>
+          <p>長按或點擊下方「添柴升溫」按鈕，將窯溫升至 1200°C 即可開窯解鎖 6 款限定釉色陶器盲盒！</p>
+        </div>
+
+        <div class="kiln-card">
+          <div class="kiln-readout">
+            <span class="temp-label">目前窯內溫度</span>
+            <strong id="kiln-temp">20°C</strong>
+            <span id="kiln-status" class="status-pill">待點火</span>
+          </div>
+          <div class="temp-bar-wrap" aria-label="窯溫進度條">
+            <div id="temp-bar" class="temp-bar"></div>
+          </div>
+          <div class="kiln-actions">
+            <button id="heat-btn" type="button" class="btn btn-primary btn-lg">長按或點擊添柴升溫</button>
+            <button id="open-kiln-btn" type="button" class="btn btn-accent btn-lg" disabled>開窯抽陶器盲盒</button>
+          </div>
+          <p class="collection-meta">已解鎖陶器圖鑑：<span id="collection-count">0</span> / 6</p>
+          <div id="collection-grid" class="collection-grid"></div>
+        </div>
+
+        <!-- Temp & Glaze Lab -->
+        <div class="lab-card">
+          <h3>窯溫與釉色實驗室</h3>
+          <p class="lab-subtitle">切換不同燒製溫度，看看陶土與釉色會發生什麼變化：</p>
+          <div class="temp-tabs" role="tablist">
+            <button type="button" class="temp-tab active" data-temp="800">800°C 素燒</button>
+            <button type="button" class="temp-tab" data-temp="1050">1050°C 低溫釉</button>
+            <button type="button" class="temp-tab" data-temp="1200">1200°C 高溫柴燒</button>
+          </div>
+          <div id="lab-output" class="lab-output"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Zones -->
+    <section id="zones" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-tag">EXPLORE ZONES</p>
+          <h2>園區四大必逛區域</h2>
+        </div>
+        <div class="grid-4">
+          <article class="info-card">
+            <h3>陶瓷工藝館</h3>
+            <p>認識苗栗公館的製陶歷史、老窯演變與各式生活陶器展品。</p>
+          </article>
+          <article class="info-card">
+            <h3>DIY 手作教室</h3>
+            <p>提供手捏陶、手拉坯與彩繪陶坯體驗，新手也能在老師指導下完成作品。</p>
+          </article>
+          <article class="info-card">
+            <h3>客家米食與農產區</h3>
+            <p>集結在地特色農產與客家風味點心，玩累了剛好歇腳補充體力。</p>
+          </article>
+          <article class="info-card">
+            <h3>戶外休憩空間</h3>
+            <p>綠意植栽與磚牆造景交織，適合散步拍照與親子同遊。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIY Pricing & Booking -->
+    <section id="diy" class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-tag">DIY WORKSHOP</p>
+          <h2>DIY 體驗方案與參考費用</h2>
+          <p>不需要美術底子，現場備有教學與工具。燒製完成後可選擇郵寄到家或自取。</p>
+        </div>
+
+        <div class="grid-2 align-center diy-top">
+          <figure class="photo-card">
+            <img
+              src="images/pottery-wheel.jpg"
+              alt="雙手在拉坯轉盤上修整濕潤陶土與杯緣的體驗實景"
+              loading="lazy"
+            />
+            <figcaption>手拉坯塑形體驗實景（圖片參考來源：Shu's Pottery）</figcaption>
+          </figure>
+          <div class="diy-cards">
+            <article class="price-card">
+              <div>
+                <h3>手捏陶體驗</h3>
+                <p>約 60–90 分鐘｜自由塑形杯盤、碗或擺飾</p>
+              </div>
+              <span class="price-tag">參考價 NT$350 起</span>
+            </article>
+            <article class="price-card">
+              <div>
+                <h3>手拉坯體驗</h3>
+                <p>約 30–60 分鐘｜老師現場協助定心與拉高</p>
+              </div>
+              <span class="price-tag">參考價 NT$450 起</span>
+            </article>
+            <article class="price-card">
+              <div>
+                <h3>彩繪陶坯</h3>
+                <p>約 45–60 分鐘｜適合親子與不想弄髒雙手的新手</p>
+              </div>
+              <span class="price-tag">參考價 NT$300 起</span>
+            </article>
+            <button type="button" class="btn btn-primary btn-block open-booking-btn">立即線上預約 / 團體洽詢</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Beginner Guide & Timeline (clay-guide.js) -->
+    <section id="guide" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-tag">BEGINNER GUIDE</p>
+          <h2>一團土的旅程與半日玩陶攻略</h2>
+        </div>
+
+        <div class="guide-tabs">
+          <button type="button" class="guide-tab active" data-guide="journey">六步成陶旅程</button>
+          <button type="button" class="guide-tab" data-guide="route">公館半日路線</button>
+          <button type="button" class="guide-tab" data-guide="faq">新手常見問題</button>
+        </div>
+
+        <div id="guide-content" class="guide-content"></div>
+      </div>
+    </section>
+
+    <!-- Observation Checklist (paw-checklist.js) -->
+    <section id="checklist" class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-tag">OBSERVATION CHECKLIST</p>
+          <h2>新手賞陶集章觀察清單</h2>
+          <p>逛園區時邊看邊打勾，完成全部 3 項觀察即可解鎖「五穀賞陶達人」紀念徽章！（進度會自動保存在此裝置）</p>
+        </div>
+
+        <div class="checklist-card">
+          <div class="check-progress-wrap">
+            <div class="check-progress-meta">
+              <span>觀察進度</span>
+              <strong id="check-progress-text">0 / 3</strong>
+            </div>
+            <div class="temp-bar-wrap">
+              <div id="check-progress-bar" class="temp-bar accent"></div>
+            </div>
+          </div>
+
+          <ul id="observation-list" class="observation-list">
+            <li>
+              <label class="check-item">
+                <input type="checkbox" data-key="shape" />
+                <span>
+                  <strong>看造型與火痕</strong>
+                  <small>觀察器物的輪廓、厚薄變化，以及柴燒火焰留下的自然落灰與焦痕。</small>
+                </span>
+              </label>
+            </li>
+            <li>
+              <label class="check-item">
+                <input type="checkbox" data-key="glaze" />
+                <span>
+                  <strong>看釉色與細節</strong>
+                  <small>留意釉面是溫潤霧面還是晶亮開片，轉動角度看看光澤的層次。</small>
+                </span>
+              </label>
+            </li>
+            <li>
+              <label class="check-item">
+                <input type="checkbox" data-key="life" />
+                <span>
+                  <strong>看生活與脈絡</strong>
+                  <small>想像這件陶器在餐桌上的樣子，感受它與在地客家飲食與日常的連結。</small>
+                </span>
+              </label>
+            </li>
+          </ul>
+          <button id="reset-checklist-btn" type="button" class="btn btn-outline btn-sm">重設觀察進度</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visit Info -->
+    <section id="visit" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-tag">VISIT INFO</p>
+          <h2>參觀與交通資訊</h2>
+          <p>出發前先確認開放時間、體驗場次與作品寄送方式；最新資訊請以園區公告為準。</p>
+        </div>
+        <div class="grid-2">
+          <div class="info-card">
+            <h3>園區地址與聯絡</h3>
+            <p id="village-address"><strong>地址：</strong>苗栗縣公館鄉玉谷村 117-5 號</p>
+            <p><strong>交通建議：</strong>國道一號苗栗交流道下，往公館方向車程約 5 分鐘；停車狀況請出發前向園區確認。</p>
+            <p><strong>開放時間／聯絡電話：</strong>請至<a href="https://www.wuguu.com.tw/" target="_blank" rel="noopener noreferrer">園區官方網站</a>確認最新公告。</p>
+            <div class="btn-row">
+              <button id="copy-address-btn" type="button" class="btn btn-outline btn-sm">一鍵複製地址</button>
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=%E8%8B%97%E6%A0%97%E7%B8%A3%E5%85%AC%E9%A4%A8%E9%84%89%E7%8E%89%E8%B0%B7%E6%9D%91117-5%E8%99%9F"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary btn-sm"
+              >開啟 Google 地圖導航</a>
+            </div>
+          </div>
+          <div class="info-card">
+            <h3>行前小提醒</h3>
+            <ul class="bullet-list">
+              <li>DIY 體驗與團體導覽建議提前預約，避免假日久候。</li>
+              <li>建議穿著輕鬆、不怕沾到陶土的衣物與鞋款。</li>
+              <li>作品乾燥與燒製需要工作天數，現場可洽詢寄送服務。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Sources Footer -->
+  <footer class="site-footer">
+    <section id="sources" class="container sources-section">
+      <h3>參考資料與圖片來源</h3>
+      <ul>
+        <li>
+          <strong>園區與官方資訊：</strong>
+          <a href="https://www.wuguu.com.tw/" target="_blank" rel="noopener noreferrer">五穀文化村官方網站</a>
+        </li>
+        <li>
+          <strong>五穀文化村園區外觀圖片（<code>images/wugu-village.webp</code>）：</strong>
+          <a href="https://www.ntcri.gov.tw/home/zh-tw/organize/7507206" target="_blank" rel="noopener noreferrer">國立臺灣工藝研究發展中心｜五穀文化村</a>
+        </li>
+        <li>
+          <strong>傳統柴燒窯圖片（<code>images/wood-kiln.jpg</code>）：</strong>
+          <a href="https://archive.ncafroc.org.tw/result?id=2c6f9538c66f411c84ecc446e6581597" target="_blank" rel="noopener noreferrer">財團法人國家文化藝術基金會｜從硘窯到柴窯—臺灣柴燒陶之探源與近代發展</a>
+        </li>
+        <li>
+          <strong>手拉坯體驗圖片（<code>images/pottery-wheel.jpg</code>）：</strong>
+          <a href="https://shuspottery.rezio.shop/zh-TW/product/J8WAI2" target="_blank" rel="noopener noreferrer">Shu's Pottery 陶藝拉坯體驗介紹頁</a>
+        </li>
+      </ul>
+      <p class="sources-note">
+        註：本網站為五穀文化村互動導覽概念展示作品，上述引用之圖片版權歸各原發布機構所有；正式商業上線建議替換為園區授權或自行拍攝之攝影作品。
+      </p>
+    </section>
+    <div class="container footer-bottom">
+      <span>© 2026 苗栗公館五穀文化村 互動概念導覽網站</span>
+      <a href="#hero">回到頂部 ↑</a>
+    </div>
+  </footer>
+
+  <!-- Blind Box Modal -->
+  <div id="gacha-modal" class="modal" hidden>
+    <div class="modal-backdrop" data-close-modal="gacha-modal"></div>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="gacha-modal-title">
+      <button type="button" class="modal-close" data-close-modal="gacha-modal" aria-label="關閉">×</button>
+      <p class="section-tag">KILN UNBOXING</p>
+      <h3 id="gacha-modal-title">恭喜開窯！</h3>
+      <div id="gacha-modal-body" class="gacha-modal-body"></div>
+      <button type="button" class="btn btn-primary btn-block" data-close-modal="gacha-modal">收入圖鑑</button>
+    </div>
+  </div>
+
+  <!-- Badge Modal -->
+  <div id="badge-modal" class="modal" hidden>
+    <div class="modal-backdrop" data-close-modal="badge-modal"></div>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="badge-modal-title">
+      <button type="button" class="modal-close" data-close-modal="badge-modal" aria-label="關閉">×</button>
+      <div class="badge-seal">賞陶達人</div>
+      <h3 id="badge-modal-title">恭喜完成五穀賞陶集章！</h3>
+      <p>你已經掌握了看造型、看釉色、看生活的三個觀察重點，準備好親自來體驗玩土的樂趣了！</p>
+      <button type="button" class="btn btn-primary btn-block" data-close-modal="badge-modal">太棒了</button>
+    </div>
+  </div>
+
+  <!-- Booking Modal -->
+  <div id="booking-modal" class="modal" hidden>
+    <div class="modal-backdrop" data-close-modal="booking-modal"></div>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="booking-modal-title">
+      <button type="button" class="modal-close" data-close-modal="booking-modal" aria-label="關閉">×</button>
+      <p class="section-tag">RESERVATION</p>
+      <h3 id="booking-modal-title">線上預約／團體洽詢</h3>
+      <p class="form-note">此頁為課堂概念展示，表單不會傳送或保存個人資料；正式預約請洽園區官方管道。</p>
+      <form id="booking-form" class="booking-form">
+        <label>
+          聯絡姓名
+          <input type="text" id="book-name" required placeholder="例如：陳小美" />
+        </label>
+        <label>
+          聯絡電話
+          <input type="tel" id="book-phone" required placeholder="例如：0912-345-678" />
+        </label>
+        <label>
+          體驗項目
+          <select id="book-type">
+            <option value="手捏陶體驗">手捏陶體驗（約 60–90 分鐘）</option>
+            <option value="手拉坯體驗">手拉坯體驗（約 30–60 分鐘）</option>
+            <option value="彩繪陶坯">彩繪陶坯（約 45–60 分鐘）</option>
+            <option value="團體導覽＋DIY">團體導覽＋DIY 方案</option>
+          </select>
+        </label>
+        <label>
+          預計日期與人數
+          <input type="text" id="book-note" placeholder="例如：下週六 4 位大人" />
+        </label>
+        <button type="submit" class="btn btn-primary btn-block">送出預約需求</button>
+      </form>
+      <div id="booking-result" class="booking-result" hidden></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <button id="back-to-top" type="button" class="back-to-top" aria-label="回到頂部">↑</button>
+
+  <script src="kiln-gacha.js"></script>
+  <script src="clay-guide.js"></script>
+  <script src="paw-checklist.js"></script>
+</body>
+</html>
